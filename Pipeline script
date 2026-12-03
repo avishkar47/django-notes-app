@@ -4,6 +4,9 @@ pipeline {
     agent {
         label 'client'
     }
+    options {
+        ansiColor('xterm')
+    }
     stages {
         stage('hello devops') {
             steps {
