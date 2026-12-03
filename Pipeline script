@@ -4,13 +4,6 @@ pipeline {
     agent {
         label 'client'
     }
-    options {
-        ansiColor('xterm')
-    }
-    environment {
-        FORCE_COLOR = '1'
-        CLICOLOR_FORCE = '1'
-    }
     stages {
         stage('hello devops') {
             steps {
@@ -21,27 +14,27 @@ pipeline {
         }
         stage('clone the code') {
             steps {
-                echo '\033[1;36m==> Cloning the code...\033[0m'
+                echo 'code is cloning'
                 git url: 'https://github.com/avishkar47/django-notes-app.git', branch: 'main'
-                echo '\033[1;32m==> Code successfully cloned!\033[0m'
+                echo 'code sucesfully cloned'
             }
         }
         stage('build') {
             steps {
-                echo '\033[1;33m==> Building Docker image...\033[0m'
-                sh 'DOCKER_BUILDKIT=1 BUILDKIT_PROGRESS=plain docker build -t notes-app:latest .'
+                echo 'the code is building'
+                sh 'docker build -t notes-app:latest .'
             }
         }
         stage('test') {
             steps {
-                echo '\033[1;35m==> Running tests...\033[0m'
+                echo 'this is testing code'
             }
         }
         stage('deploy') {
             steps {
-                echo '\033[1;34m==> Deploying containers...\033[0m'
-                sh 'docker compose --ansi always down || true'
-                sh 'docker compose --ansi always up -d'
+                echo 'this is deploying the code'
+                sh 'docker compose down || true'
+                sh 'docker compose up -d'
             }
         }
     }
